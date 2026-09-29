@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "../../lib/utils";
 
@@ -6,16 +6,20 @@ export interface HoverCardItem {
   key: string;
   link?: string;
   card: React.ReactNode;
+  attributes?: Record<string, string>;
 }
 
 export function HoverEffect({
   items,
   className,
+  onHoverEnd,
 }: {
   items: HoverCardItem[];
   className?: string;
+  onHoverEnd?: (key: string, ms: number) => void;
 }) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const hoverStart = useRef(0);
 
   return (
     <div className={cn("grid grid-cols-1 gap-1 md:grid-cols-2 lg:grid-cols-3", className)}>
@@ -27,9 +31,16 @@ export function HoverEffect({
             {...(item.link
               ? { href: item.link, target: "_blank", rel: "noopener noreferrer" }
               : {})}
+            {...item.attributes}
             className="group relative block h-full w-full p-2"
-            onMouseEnter={() => setHoveredIndex(idx)}
-            onMouseLeave={() => setHoveredIndex(null)}
+            onMouseEnter={() => {
+              hoverStart.current = performance.now();
+              setHoveredIndex(idx);
+            }}
+            onMouseLeave={() => {
+              onHoverEnd?.(item.key, performance.now() - hoverStart.current);
+              setHoveredIndex(null);
+            }}
           >
             <AnimatePresence>
               {hoveredIndex === idx && (

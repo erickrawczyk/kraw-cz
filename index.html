@@ -9,6 +9,21 @@
         (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       if (theme === "dark") document.documentElement.classList.add("dark");
     </script>
+    <script>
+      // data-do-not-track ignores Global Privacy Control. Inline: the first pageview fires before the app bundle.
+      window.umamiBeforeSend = (_type, payload) =>
+        navigator.globalPrivacyControl ? undefined : payload;
+    </script>
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="e29dc20f-d03c-4c81-8af9-914ad5ccbd11"
+      data-domains="eric.kraw.cz"
+      data-exclude-hash="true"
+      data-performance="true"
+      data-do-not-track="true"
+      data-before-send="umamiBeforeSend"
+    ></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Eric Krawczyk · Product Technologist</title>
     <meta

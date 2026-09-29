@@ -12,6 +12,8 @@ function EntryTitle({ job }: { job: Job }) {
         href={job.url}
         target="_blank"
         rel="noopener noreferrer"
+        data-umami-event="company-click"
+        data-umami-event-company={job.id}
         className="group mt-2 inline-flex items-center gap-2 font-display text-3xl font-semibold text-zinc-900 transition-colors hover:text-violet-600 dark:text-white dark:hover:text-violet-200 md:text-4xl"
       >
         {job.company}

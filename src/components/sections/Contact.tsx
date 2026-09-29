@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "../icons";
 import { site } from "../../data/content";
+import { track } from "../../lib/analytics";
 
 export function Contact() {
   return (
@@ -46,6 +47,7 @@ export function Contact() {
         >
           <a
             href={site.emailHref}
+            onClick={() => track("email-click", { location: "contact" })}
             className="inline-flex h-12 animate-shimmer items-center justify-center gap-2 rounded-full border border-white/15 bg-[linear-gradient(110deg,#150f22,45%,#38295c,55%,#150f22)] bg-[length:200%_100%] px-8 text-sm font-medium text-white transition-colors hover:border-white/30 motion-reduce:animate-none"
           >
             <MailIcon className="h-4 w-4" />
@@ -65,6 +67,9 @@ export function Contact() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
+            data-umami-event="social-click"
+            data-umami-event-network="github"
+            data-umami-event-location="contact"
             className="transition-colors hover:text-violet-600 dark:hover:text-violet-300"
           >
             <GitHubIcon className="h-5 w-5" />
@@ -74,6 +79,9 @@ export function Contact() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
+            data-umami-event="social-click"
+            data-umami-event-network="linkedin"
+            data-umami-event-location="contact"
             className="transition-colors hover:text-violet-600 dark:hover:text-violet-300"
           >
             <LinkedInIcon className="h-5 w-5" />
@@ -87,17 +95,11 @@ export function Contact() {
         </span>
         <span className="flex items-center gap-4">
           <a
-            href={site.links.keybase}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-300"
-          >
-            Keybase
-          </a>
-          <a
             href={site.links.resume}
             target="_blank"
             rel="noopener noreferrer"
+            data-umami-event="footer-link"
+            data-umami-event-link="resume"
             className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-300"
           >
             Résumé
@@ -106,6 +108,8 @@ export function Contact() {
             href="https://github.com/erickrawczyk/kraw-cz"
             target="_blank"
             rel="noopener noreferrer"
+            data-umami-event="footer-link"
+            data-umami-event-link="source"
             className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-300"
           >
             Source

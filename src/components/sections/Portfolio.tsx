@@ -3,6 +3,7 @@ import { SectionHeading } from "../ui/section-heading";
 import { HoverEffect, Card, type HoverCardItem } from "../ui/card-hover-effect";
 import { ExternalLinkIcon } from "../icons";
 import { contractProjects, sideProjects, type Project } from "../../data/content";
+import { recordHover } from "../../lib/analytics";
 
 function ProjectCard({ project }: { project: Project }) {
   return (
@@ -48,11 +49,18 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-function toHoverItems(projects: Project[]): HoverCardItem[] {
+function toHoverItems(projects: Project[], group: string): HoverCardItem[] {
   return projects.map((project) => ({
     key: project.key,
     link: project.link,
     card: <ProjectCard project={project} />,
+    attributes: project.link
+      ? {
+          "data-umami-event": "project-click",
+          "data-umami-event-project": project.key,
+          "data-umami-event-group": group,
+        }
+      : undefined,
   }));
 }
 
@@ -66,7 +74,7 @@ export function Portfolio() {
       />
 
       <div className="mt-12">
-        <HoverEffect items={toHoverItems(contractProjects)} />
+        <HoverEffect items={toHoverItems(contractProjects, "contract")} onHoverEnd={recordHover} />
       </div>
 
       <motion.div
@@ -83,7 +91,8 @@ export function Portfolio() {
         </div>
         <div className="mt-4">
           <HoverEffect
-            items={toHoverItems(sideProjects)}
+            items={toHoverItems(sideProjects, "side")}
+            onHoverEnd={recordHover}
             className="mx-auto max-w-3xl md:grid-cols-2 lg:grid-cols-2"
           />
         </div>

@@ -3,6 +3,7 @@ import { GridBeams } from "../ui/grid-beams";
 import { TextGenerateEffect } from "../ui/text-generate-effect";
 import { GitHubIcon, LinkedInIcon, MailIcon, ArrowDownIcon, MapPinIcon } from "../icons";
 import { site } from "../../data/content";
+import { track } from "../../lib/analytics";
 import ericPhoto from "../../assets/eric.jpg";
 
 export function Hero() {
@@ -78,12 +79,14 @@ export function Hero() {
         >
           <a
             href="#experience"
+            onClick={() => track("cta-click", { cta: "see-the-work" })}
             className="inline-flex h-12 animate-shimmer items-center justify-center rounded-full border border-white/15 bg-[linear-gradient(110deg,#150f22,45%,#38295c,55%,#150f22)] bg-[length:200%_100%] px-8 text-sm font-medium text-white transition-colors hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-violet-400/50 motion-reduce:animate-none"
           >
             See the work
           </a>
           <a
             href={site.emailHref}
+            onClick={() => track("email-click", { location: "hero-cta" })}
             className="inline-flex h-12 items-center justify-center rounded-full border border-zinc-900/10 bg-white/70 px-8 text-sm font-medium text-zinc-700 backdrop-blur transition-colors hover:bg-white hover:text-zinc-900 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:bg-white/[0.1] dark:hover:text-white"
           >
             Get in touch
@@ -101,6 +104,9 @@ export function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
+            data-umami-event="social-click"
+            data-umami-event-network="github"
+            data-umami-event-location="hero"
             className="transition-colors hover:text-zinc-900 dark:hover:text-white"
           >
             <GitHubIcon className="h-5 w-5" />
@@ -110,6 +116,9 @@ export function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
+            data-umami-event="social-click"
+            data-umami-event-network="linkedin"
+            data-umami-event-location="hero"
             className="transition-colors hover:text-zinc-900 dark:hover:text-white"
           >
             <LinkedInIcon className="h-5 w-5" />
@@ -117,6 +126,7 @@ export function Hero() {
           <a
             href={site.emailHref}
             aria-label="Email"
+            onClick={() => track("email-click", { location: "hero-icon" })}
             className="transition-colors hover:text-zinc-900 dark:hover:text-white"
           >
             <MailIcon className="h-5 w-5" />
@@ -127,6 +137,7 @@ export function Hero() {
       <motion.a
         href="#about"
         aria-label="Scroll to about section"
+        onClick={() => track("cta-click", { cta: "scroll-cue" })}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 0.8 }}

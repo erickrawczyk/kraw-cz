@@ -20,7 +20,13 @@ function MoonIcon(props: React.SVGProps<SVGSVGElement>) {
 
 const systemPrefersDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({
+  className,
+  onToggle,
+}: {
+  className?: string;
+  onToggle?: (theme: "dark" | "light") => void;
+}) {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
 
   useEffect(() => {
@@ -47,6 +53,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       localStorage.setItem("theme", next ? "dark" : "light");
     }
     setDark(next);
+    onToggle?.(next ? "dark" : "light");
   };
 
   return (

@@ -24,6 +24,8 @@ export function Beyond() {
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-umami-event="beyond-click"
+                  data-umami-event-item={item.key}
                   className="group inline-flex items-center gap-2 transition-colors hover:text-violet-600 dark:hover:text-violet-200"
                 >
                   {item.title}

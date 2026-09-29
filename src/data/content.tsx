@@ -12,7 +12,6 @@ export const site = {
     github: "https://github.com/erickrawczyk",
     linkedin: "https://www.linkedin.com/in/eric-krawczyk",
     resume: "https://github.com/erickrawczyk/resume",
-    keybase: "https://keybase.io/etkraw",
   },
 };
 
