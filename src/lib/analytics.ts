@@ -7,10 +7,17 @@
  */
 
 type EventData = Record<string, string | number | boolean>;
+type Payload = Record<string, unknown>;
 
 declare global {
   interface Window {
-    umami?: { track: (name: string, data?: EventData) => void };
+    umami?: {
+      track: {
+        (name: string, data?: EventData): void;
+        // A payload without `name` is recorded as a pageview.
+        (build: (payload: Payload) => Payload): void;
+      };
+    };
   }
 }
 
@@ -34,7 +41,9 @@ export function recordHover(key: string, ms: number) {
 
 let started = false;
 
-// Umami measures visit duration first-to-last event, so without these a one-pager reads as 0s.
+// Umami computes bounce and visit duration from pageviews only, ignoring custom events, and a
+// one-pager sends a single pageview. Section views double as virtual pageviews (/#section) so
+// both metrics mean something; read-time.seconds is the true engaged time.
 export function initEngagement() {
   if (started) return;
   started = true;
@@ -53,12 +62,18 @@ export function initEngagement() {
   const lastSection = sections[sections.length - 1];
   const seen = new Set<string>();
   const dwellTimers = new Map<Element, number>();
+  let lastUrl = location.pathname;
 
   const markSeen = (el: Element) => {
     if (seen.has(el.id)) return;
     seen.add(el.id);
     observer.unobserve(el);
     track("section-view", { section: el.id, at_seconds: engagedSeconds() });
+    // Referrer chains like the tracker's own SPA navigation, so it stays a self-referral.
+    const url = `/#${el.id}`;
+    const referrer = lastUrl;
+    lastUrl = url;
+    window.umami?.track((payload) => ({ ...payload, url, referrer }));
   };
 
   // Collapsed root margin = a reading line at the viewport midline. The dwell timer
