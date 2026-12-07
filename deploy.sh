@@ -7,7 +7,12 @@ if [ $? != 0 ]
     exit 1
 fi
 
-aws s3 cp s3://eric.kraw.cz/ s3://kraw.cz/backups/$(date "+%Y-%m-%d") --recursive --profile eric
+# Timestamped so two deploys in one day get separate backups (rollback.sh relies on this format).
+BACKUP_STAMP=$(date "+%Y-%m-%d-%H%M%S")
+if ! aws s3 cp s3://eric.kraw.cz/ "s3://kraw.cz/backups/$BACKUP_STAMP" --recursive --profile eric; then
+  echo "Backup failed; not deploying"
+  exit 1
+fi
 
 # Hashed assets (Vite's /assets/*) are content-addressed and never change once
 # published, so they can be cached by browsers and CDNs indefinitely.
