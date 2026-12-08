@@ -5,6 +5,17 @@ import { ExternalLinkIcon } from "../icons";
 import { contractProjects, sideProjects, type Project } from "../../data/content";
 import { recordHover } from "../../lib/analytics";
 
+// Desktop columns: 3, unless that strands a lone card on the last row and 2 divides evenly
+// (2, 4, 10). Two columns get a narrower container so the 16:9 headers don't balloon.
+// Full class strings, so Tailwind's scanner can see them.
+function gridClassFor(count: number) {
+  if (count <= 1) return "mx-auto max-w-md md:grid-cols-1 lg:grid-cols-1";
+  if (count === 2 || (count % 3 === 1 && count % 2 === 0)) {
+    return "mx-auto max-w-4xl md:grid-cols-2 lg:grid-cols-2";
+  }
+  return "md:grid-cols-2 lg:grid-cols-3";
+}
+
 function ProjectCard({ project }: { project: Project }) {
   return (
     <Card>
@@ -74,7 +85,11 @@ export function Portfolio() {
       />
 
       <div className="mt-12">
-        <HoverEffect items={toHoverItems(contractProjects, "contract")} onHoverEnd={recordHover} />
+        <HoverEffect
+          items={toHoverItems(contractProjects, "contract")}
+          onHoverEnd={recordHover}
+          className={gridClassFor(contractProjects.length)}
+        />
       </div>
 
       <motion.div
