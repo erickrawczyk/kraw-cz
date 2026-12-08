@@ -1,6 +1,6 @@
 #!/bin/bash
 
-npm run build
+pnpm build
 if [ $? != 0 ]
   then
     echo "Exiting from Build Failure"
