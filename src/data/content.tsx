@@ -241,14 +241,14 @@ export const beyond = {
       link: "https://syncytium.org",
       role: "Artist, fabricator & bar lead",
       description:
-        "An artist collective and Burning Man theme camp — I fabricate art cars and installations, run bar ops in Black Rock City and regional burns, and help build immersive experiences at art events across the country.",
+        "An artist collective and Burning Man theme camp. I fabricate art and installations, run bar ops in Black Rock City and regional burns, and help build immersive experiences at art events across the country.",
     },
     {
       key: "offgrid",
       title: "Off-Grid Tech",
       role: "Tinkerer",
       description:
-        "Building off-grid power systems and long-range mesh radio networks with Meshtastic — power and comms that don't need the grid or the internet. Currently putting all of it to the test in my part-time van home.",
+        "Building off-grid power systems and long-range mesh radio networks with Meshtastic. Power and comms that don't need the grid or the internet. Currently putting all of it to the test in my part-time van home.",
     },
     {
       key: "firespinning",
