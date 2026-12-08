@@ -171,6 +171,16 @@ export const contractProjects: Project[] = [
     link: "https://www.jovono.com",
     image: "/projects/jovono.jpg",
   },
+  {
+    key: "barsala",
+    name: "Barsala",
+    period: "2019",
+    role: "Contract",
+    description:
+      "Furnished, tech-enabled apartments for business travelers and extended stays across U.S. cities, later acquired by Landing. Built the CI pipeline that runs unit and end-to-end API tests on every change and blocks broken builds from reaching staging or production, plus a service that syncs in-unit noise-monitoring sensors to the property records.",
+    tags: ["Hospitality", "PropTech", "CI/CD", "Python", "Heroku", "IoT"],
+    image: "/projects/barsala.jpg",
+  },
 ];
 
 export const sideProjects: Project[] = [
