@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { cn } from "../../lib/utils";
+import { cn } from "../lib/utils";
 
 // Beams travel down fixed grid columns; deterministic offsets keep it calm.
 const BEAMS = [

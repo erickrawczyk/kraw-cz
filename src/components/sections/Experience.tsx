@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { SectionHeading } from "../ui/section-heading";
-import { Timeline, type TimelineEntry } from "../ui/timeline";
+import { SectionHeading } from "../SectionHeading";
+import { Timeline, type TimelineEntry } from "../Timeline";
 import { ExternalLinkIcon } from "../icons";
 import { jobs, type Job } from "../../data/content";
 

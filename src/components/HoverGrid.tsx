@@ -1,20 +1,22 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { cn } from "../../lib/utils";
+import { cn } from "../lib/utils";
 
-export interface HoverCardItem {
+export interface HoverGridItem {
   key: string;
   link?: string;
   card: React.ReactNode;
   attributes?: Record<string, string>;
 }
 
-export function HoverEffect({
+// Grid whose hover highlight slides between items; also reports per-item hover time.
+// Each item wrapper is a `group`, which Card's hover styles rely on.
+export function HoverGrid({
   items,
   className,
   onHoverEnd,
 }: {
-  items: HoverCardItem[];
+  items: HoverGridItem[];
   className?: string;
   onHoverEnd?: (key: string, ms: number) => void;
 }) {
@@ -57,25 +59,6 @@ export function HoverEffect({
           </Wrapper>
         );
       })}
-    </div>
-  );
-}
-
-export function Card({
-  className,
-  children,
-}: {
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className={cn(
-        "relative z-20 h-full w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white p-1 shadow-sm transition-colors duration-300 group-hover:border-violet-400/50 dark:border-white/[0.08] dark:bg-night-900 dark:shadow-none dark:group-hover:border-violet-400/30",
-        className
-      )}
-    >
-      <div className="relative z-50 flex h-full flex-col p-5">{children}</div>
     </div>
   );
 }

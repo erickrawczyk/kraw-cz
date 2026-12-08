@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { SectionHeading } from "../ui/section-heading";
-import { HoverEffect, Card, type HoverCardItem } from "../ui/card-hover-effect";
+import { SectionHeading } from "../SectionHeading";
+import { HoverGrid, type HoverGridItem } from "../HoverGrid";
+import { Card } from "../Card";
 import { ExternalLinkIcon } from "../icons";
 import { contractProjects, sideProjects, type Project } from "../../data/content";
 import { recordHover } from "../../lib/analytics";
@@ -60,7 +61,7 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-function toHoverItems(projects: Project[], group: string): HoverCardItem[] {
+function toHoverItems(projects: Project[], group: string): HoverGridItem[] {
   return projects.map((project) => ({
     key: project.key,
     link: project.link,
@@ -85,7 +86,7 @@ export function Portfolio() {
       />
 
       <div className="mt-12">
-        <HoverEffect
+        <HoverGrid
           items={toHoverItems(contractProjects, "contract")}
           onHoverEnd={recordHover}
           className={gridClassFor(contractProjects.length)}
@@ -105,7 +106,7 @@ export function Portfolio() {
           <div className="h-px flex-1 bg-gradient-to-r from-cyan-500/40 to-transparent" />
         </div>
         <div className="mt-4">
-          <HoverEffect
+          <HoverGrid
             items={toHoverItems(sideProjects, "side")}
             onHoverEnd={recordHover}
             className="mx-auto max-w-3xl md:grid-cols-2 lg:grid-cols-2"

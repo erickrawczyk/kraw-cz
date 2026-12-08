@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { SectionHeading } from "../ui/section-heading";
+import { SectionHeading } from "../SectionHeading";
 import { ExternalLinkIcon } from "../icons";
 import { beyond } from "../../data/content";
 

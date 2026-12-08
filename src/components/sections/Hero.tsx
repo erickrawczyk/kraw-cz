@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { GridBeams } from "../ui/grid-beams";
-import { TextGenerateEffect } from "../ui/text-generate-effect";
+import { GridBeams } from "../GridBeams";
+import { TextGenerateEffect } from "../TextGenerateEffect";
 import { GitHubIcon, LinkedInIcon, MailIcon, ArrowDownIcon, MapPinIcon } from "../icons";
 import { site } from "../../data/content";
 import { track } from "../../lib/analytics";

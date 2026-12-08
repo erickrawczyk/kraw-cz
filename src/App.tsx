@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
-import { FloatingNav } from "./components/ui/floating-nav";
-import { ThemeToggle } from "./components/ui/theme-toggle";
+import { FloatingNav } from "./components/FloatingNav";
+import { ThemeToggle } from "./components/ThemeToggle";
 import { Hero } from "./components/sections/Hero";
 import { About } from "./components/sections/About";
 import { Experience } from "./components/sections/Experience";

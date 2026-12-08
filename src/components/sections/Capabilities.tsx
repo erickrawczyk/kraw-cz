@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { SectionHeading } from "../ui/section-heading";
+import { SectionHeading } from "../SectionHeading";
 import { capabilities } from "../../data/content";
 
 export function Capabilities() {

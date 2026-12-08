@@ -5,7 +5,7 @@ import {
   useScroll,
   useMotionValueEvent,
 } from "framer-motion";
-import { cn } from "../../lib/utils";
+import { cn } from "../lib/utils";
 
 export type NavItem = {
   name: string;
